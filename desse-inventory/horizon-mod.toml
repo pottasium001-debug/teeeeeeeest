@@ -1,0 +1,14 @@
+id = "desse_inventory"
+name = "desse inventory"
+version = "0.1.0"
+description = ""
+authors = []
+# A wasm mod: Rust in src/, built to mod.wasm by `cargo horizon-mod build --wasm` against the SDK build Cargo.toml pins, beside data/ and assets/.
+api = "0.2"
+side = "both"
+# registries: "May add blocks, items, mob effects and entity types to your worlds".
+capabilities = ["registries"]
+
+[wasm]
+sha512 = "c300c97985cfda3b4277b5175c85ffac9784b74c04a2390f6060452e2170edd540a0b3ddb01fc9c085a1599d9289fd357c4deaf2f3d21acf806df51b9fb725ae"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

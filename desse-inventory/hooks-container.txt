@@ -1,0 +1,90 @@
+hook:can_fit_inside_container_items  (NeoForge: IItemExtension.canFitInsideContainerItems)
+    NeoForge's `IItemExtension.canFitInsideContainerItems`: may `stack` go inside an item
+hook:container_click  (NeoForge: none (NeoForge has no event for a container click))
+    Paper's `InventoryClickEvent` for a click in the player's own inventory menu (`window` 0)
+hook:container_click_sent
+    The client's `ContainerClick`, after local prediction and immediately before it is
+hook:container_loot_filled
+    Horizon addition: no NeoForge counterpart. Fired once per container fill,
+hook:container_mouse_input_pre  (NeoForge: none (the read-only screen hooks cover NeoForge's ScreenEvent))
+    Real mouse input on an open non-creative container screen, after the matching
+hook:container_opened  (NeoForge: none (not NeoForge's PlayerContainerEvent.Open: this hook can cancel the opening))
+    A player opens one of the game's own menus (`ServerPlayer.openMenu`; the
+hook:mod_container_viewers  (NeoForge: none (vanilla ContainerOpenersCounter; NeoForge adds no event or extension for it); PlayerContainerEvent.Open and Close fire per player)
+    The number of players with the mod container at `pos` of `dimension`
+hook:player_container_close  (NeoForge: PlayerContainerEvent.Close)
+    `player` (`name`) closed the menu `player_container_open` told
+hook:player_container_open  (NeoForge: PlayerContainerEvent.Open)
+    `player` (`name`) opened a menu (NeoForge's `PlayerContainerEvent.Open`,
+hook:blockless_menu_still_valid  (NeoForge: none (vanilla AbstractContainerMenu.stillValid, which each menu overrides))
+    Whether a player's blockless menu of a mod menu type (opened from an item or
+hook:can_place_item  (NeoForge: none (vanilla Container.canPlaceItem; NeoForge's IItemHandler.isItemValid is the capability counterpart))
+    Whether `stack` may be placed into `slot` of the mod container block entity `entity`
+hook:contained_fluid  (NeoForge: none (FluidUtil.getFirstStackContained over Capabilities.Fluid.ITEM, read by DynamicFluidContainerModel; Horizon's ITEM_FLUIDS needs a server place, so the client model asks the item))
+    The fluid a stack of a mod's own container item holds, as its
+hook:contents_changed  (NeoForge: none (Container.setChanged has no bus event))
+    A server-only, non-cancellable backing-block notice at Container.setChanged / BlockEntity.setChanged, after the write and before dirty/comparator updates. Game-held vanilla container transactions coalesce implicit notices at root commit. Explicit mod-issued set_changed notifies immediately, even for equal contents and inside a transaction; the notice survives abort. Raw mod-owned storage writes and restores synthesize no notice. Nested writes to the backing block whose notice is active still apply but do not re-enter its notice; another block notifies normally. Double containers notify each backing component, not the other half merely refreshed for comparators. Vehicle/menu placeholder coordinates are excluded. Replaces the Create port positional contents_changed mixin for depot, package and schematic storage; there is no matching NeoForge bus event.
+hook:empty_contents  (NeoForge: IDispensibleContainerItemExtension.emptyContents)
+    `IDispensibleContainerItemExtension.emptyContents`: `stack` (a bucket
+hook:menu_button  (NeoForge: none (NeoForge has no such event; vanilla AbstractContainerMenu.clickMenuButton))
+    A player pressed a mod container's button (`clickMenuButton`), on
+hook:menu_clicked  (NeoForge: none (vanilla AbstractContainerMenu.clicked; NeoForge adds no event or extension for it))
+    A click in a menu a mod opened (`native_open_menu`), which moved
+hook:menu_closed  (NeoForge: PlayerContainerEvent.Close)
+    A menu a mod opened closed: the player closed it, the server or a mod
+hook:menu_links  (NeoForge: none (Horizon mod menus expose linked container slots))
+    Containers exposed by linked slots of server player `player`'s open mod menu
+hook:menu_quick_move  (NeoForge: none (a Java menu overrides AbstractContainerMenu.quickMoveStack; no event))
+    A player shift-clicked slot `slot` of the menu of the mod block
+hook:menu_still_valid  (NeoForge: none (vanilla AbstractContainerMenu.stillValid, which each menu overrides))
+    Whether a player's block menu of a mod menu type stays open
+hook:recipe_sources  (NeoForge: none (Horizon mod crafting menus lend ingredient containers))
+    Additional ingredient containers for server player `player` placing or checking a
+hook:register_configs  (NeoForge: ModContainer.registerConfig)
+    The config files native mods keep (NeoForge's `registerConfig`):
+hook:screen_room  (NeoForge: none (a NeoForge mod reads AbstractContainerScreen.leftPos and cannot move it))
+    Room for a mod's own panel right of the open container screen's window, in GUI pixels:
+hook:block_entity_tick  (NeoForge: none (vanilla BlockEntityTicker; NeoForge adds no event or extension for it))
+    A server tick of the block entity at `pos`, in vanilla's order among
+hook:ender_chest_opened  (NeoForge: none (NeoForge has no such event))
+    A guest opened an ender chest: the menu shows the guest's own inventory. Heard after
+hook:heart_blink  (NeoForge: none (NeoForge has no such event))
+    The local player's vanilla heart blink for this HUD frame. Set `blink` to change only
+hook:hopper_inventory_search  (NeoForge: none (NeoForge has no such event; Bukkit's InventoryMoveItemEvent))
+    A hopper selected a container while searching for items to push or
+hook:inventory_move_item  (NeoForge: none (NeoForge has no such event; Bukkit's InventoryMoveItemEvent))
+    A hopper is about to move one item between containers, a composter's
+hook:item_stack_max_stack_size
+    The maximum stack size for a specific item stack in a menu. Global client-side
+hook:living_damage_post  (NeoForge: LivingDamageEvent.Post)
+    NeoForge's `LivingDamageEvent.Post`: entity `entity` of type `kind` has been hurt by the
+hook:living_damage_pre  (NeoForge: LivingDamageEvent.Pre)
+    NeoForge's `LivingDamageEvent.Pre`: `LivingEntity.actuallyHurt` of entity `entity` of
+hook:living_incoming_damage  (NeoForge: LivingIncomingDamageEvent)
+    NeoForge's `LivingIncomingDamageEvent`: `LivingEntity.hurtServer`, past its guards (an
+hook:menu_screen  (NeoForge: RegisterMenuScreensEvent)
+    Lay out a content menu opened without a matching mod block, keyed by its
+hook:menu_slot_pickup  (NeoForge: none (vanilla Slot.mayPickup; NeoForge adds no event or extension for it))
+    Whether a slot of a registered vanilla or mod menu gives up the stack it holds
+hook:menu_slot_rules  (NeoForge: none (vanilla Slot.mayPlace and mayPickup; NeoForge adds no event or extension for it))
+    Slot placement and stack limits for registered vanilla and mod menus;
+hook:piston_carries_block_entity  (NeoForge: none (NeoForge has no counterpart; IBlockExtension.getRelocability is unrelated))
+    Whether a piston carries your block `state` at `pos` with its block
+hook:pre_remove_side_effects  (NeoForge: none (vanilla BlockEntity.preRemoveSideEffects; NeoForge adds no event or extension for it))
+    `BlockEntity.preRemoveSideEffects` of a mod's block entity: an
+hook:recipe_book_render
+    The open stock recipe book has drawn its panel, page and recipe alternatives. Draw here
+hook:screen_click  (NeoForge: none (see screen))
+    A left or right (`right`) press at `at` (GUI pixels from the screen's
+hook:screen_exclusion_areas  (NeoForge: none (NeoForge has no counterpart in the game; recipe viewers define their own API))
+    The hook `native_screen_exclusion` asks: a mod adds the rectangles it
+hook:screen_render_inventory_mob_effects  (NeoForge: ScreenEvent.RenderInventoryMobEffects)
+    Ahead of the effect panels beside the survival and creative
+hook:screen_render_post  (NeoForge: ScreenEvent.Render.Post)
+    The open screen has drawn itself and its tooltips (`Screen.extractRenderStateWithTooltipAndSubtitles`,
+hook:screen_render_pre  (NeoForge: ScreenEvent.Render.Pre)
+    Before the open screen draws itself (`ScreenEvent.Render.Pre`, vanilla's `Screen.renderWithTooltips`). Draw below it, or cancel to skip its stock drawing, Background and Foreground. The world, HUD and toasts still draw; `screen_render_post` still fires. Covers the same screens as Post, including the active book or sign editor. `screen.rect` describes the stock editor frame, container panel or whole window, as appropriate.
+hook:screen_transparent_background  (NeoForge: ScreenEvent.Render.Pre (transparent background))
+    `Screen.extractTransparentBackground`: draws the translucent dark background
+hook:station_closing  (NeoForge: none)
+    A workstation `PlayerRef::open_station` opened is closing for `player` (UUID): the player

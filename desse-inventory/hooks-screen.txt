@@ -1,0 +1,184 @@
+hook:block_screen_effect_draw  (NeoForge: CustomBlockScreenEffectRenderer)
+    Draw a block overlay a mod said it draws itself (`custom_draw` in
+hook:closing_save_screen_draw  (NeoForge: none)
+    Draw the complete saving-world frame in GUI pixels with `event.draw` and return `Some(())`
+hook:dimension_transition_screen_draw  (NeoForge: RegisterDimensionTransitionScreenEvent (registration only))
+    Draw the complete selected loading screen with its GUI drawing context. `screen` is the
+hook:extract_block_screen_effect  (NeoForge: ExtractBlockScreenEffectEvent)
+    Before one of the first-person view's block overlays (`ScreenEffectRenderer`) is drawn,
+hook:gather_effect_screen_tooltips  (NeoForge: GatherEffectScreenTooltipsEvent)
+    `GatherEffectScreenTooltipsEvent`: the tooltip of the effect panel the
+hook:menu_screen  (NeoForge: RegisterMenuScreensEvent)
+    Lay out a content menu opened without a matching mod block, keyed by its
+hook:register_dimension_transition_screen  (NeoForge: RegisterDimensionTransitionScreenEvent)
+    Register loading screens once at client startup (NeoForge's
+hook:screen  (NeoForge: none (Horizon declares a block's screen through hooks; NeoForge registers a Screen class per menu with RegisterMenuScreensEvent))
+    A menu opens on this client for block `block`, a mod's: set `screen`
+hook:screen_char_typed_post  (NeoForge: ScreenEvent.CharacterTyped.Post)
+    A typed character that no text box took (`ScreenEvent.CharacterTyped.Post`, vanilla's `Screen.charTyped` returning false), once per printable character that `screen_char_typed_pre` let through: `c` and `modifiers` as there. Set `canceled` and it counts as handled (nothing further reads it, so it changes nothing). It does not fire for text a box took, nor on Options and the title's own screens, where the key's text is routed in place between their boxes. A held edit modifier makes the key a shortcut, so its character is not taken and fires it. Same screens as the key press. Fires on the window only, while a screen of the game's or the title's is open (the screens the `_pre` input hooks cover), for real mouse or keyboard input (a pad's only over a mod's own screen, never the keyboard focus's), and only when the matching Pre did not cancel it. It fires on the screen open after the key acted, as for the Pre.
+hook:screen_char_typed_pre  (NeoForge: ScreenEvent.CharacterTyped.Pre)
+    A character was typed at the open screen
+hook:screen_click  (NeoForge: none (see screen))
+    A left or right (`right`) press at `at` (GUI pixels from the screen's
+hook:screen_closing  (NeoForge: ScreenEvent.Closing)
+    The `screen` that was open is being replaced (`ScreenEvent.Closing`), after `screen_opening` let it.
+hook:screen_draw  (NeoForge: none (see screen))
+    Draw block `block`'s screen at `origin` (its top left, GUI pixels),
+hook:screen_exclusion_areas  (NeoForge: none (NeoForge has no counterpart in the game; recipe viewers define their own API))
+    The hook `native_screen_exclusion` asks: a mod adds the rectangles it
+hook:screen_init_post  (NeoForge: ScreenEvent.Init.Post)
+    A screen was observed opening or changing rectangle, at most once per frame
+hook:screen_key_pressed_post  (NeoForge: ScreenEvent.KeyPressed.Post)
+    A key press that no screen took (`ScreenEvent.KeyPressed.Post`, vanilla's `Screen.keyPressed` returning false): `key`, `repeat` and `modifiers` as in `screen_key_pressed_pre`. Set `canceled` and the press counts as handled: the game's own key handling (its key bindings, hotbar and toggles) never sees it. It does not fire for a key a screen took (a text box, the focus keys, Escape-close, an inventory key, a merchant or recipe-book key). A key that has no vanilla name fires nothing. The control socket's `key` fires it too, for a press (never a release). Fires on the window only, while a screen of the game's or the title's is open (the screens the `_pre` input hooks cover), for real mouse or keyboard input and not a pad's or the keyboard focus's, and only when the matching Pre did not cancel it. It fires on the screen open after the game handled the input, so an input that closed the screen fires nothing.
+hook:screen_key_pressed_pre  (NeoForge: ScreenEvent.KeyPressed.Pre)
+    A key went down over the open screen (`ScreenEvent.KeyPressed.Pre`,
+hook:screen_key_released_post  (NeoForge: ScreenEvent.KeyReleased.Post)
+    A key release that no screen took (`ScreenEvent.KeyReleased.Post`, vanilla's `Screen.keyReleased` returning false): `key` and `modifiers` as in `screen_key_released_pre`. Set `canceled` and the release counts as handled: the game's own key handling never sees it, so a held mapping stays down; cancel a release only when you cancelled the press it ends. Fires on the window only, while a screen of the game's or the title's is open (the screens the `_pre` input hooks cover), for real mouse or keyboard input and not a pad's or the keyboard focus's, and only when the matching Pre did not cancel it. It fires on the screen open after the game handled the input, so an input that closed the screen fires nothing.
+hook:screen_key_released_pre  (NeoForge: ScreenEvent.KeyReleased.Pre)
+    Before an open screen handles a named key's release (same screen gate as key presses).
+hook:screen_mouse_button_pressed_post  (NeoForge: ScreenEvent.MouseButtonPressed.Post)
+    A mouse button went down over the open screen and the screen has handled it (`ScreenEvent.MouseButtonPressed.Post`, vanilla's `Screen.mouseClicked` returning): `screen`, `button` and `modifiers` as in `screen_mouse_button_pressed_pre`. Not cancellable. NeoForge's event also carries `wasClickHandled` / `wasReleaseHandled`; this one has no such field, because Horizon's screens take their input in their own arms and report nothing back. There is no double-click flag: Horizon does not track double clicks. Fires on the window only, while a screen of the game's or the title's is open (the screens the `_pre` input hooks cover), for real mouse or keyboard input (a pad's only over a mod's own screen, never the keyboard focus's), and only when the matching Pre did not cancel it. It fires on the screen open after the screen's arms ran, so a press that closed the screen fires nothing.
+hook:screen_mouse_button_pressed_pre  (NeoForge: ScreenEvent.MouseButtonPressed.Pre)
+    A mouse button went down over the open screen
+hook:screen_mouse_button_released_post  (NeoForge: ScreenEvent.MouseButtonReleased.Post)
+    A mouse button went up over the open screen and the screen has handled it (`ScreenEvent.MouseButtonReleased.Post`, vanilla's `Screen.mouseReleased` returning), with the fields of `screen_mouse_button_released_pre`. Not cancellable. NeoForge's event also carries `wasClickHandled` / `wasReleaseHandled`; this one has no such field, because Horizon's screens take their input in their own arms and report nothing back. Fires on the window only, while a screen of the game's or the title's is open (the screens the `_pre` input hooks cover), for real mouse or keyboard input (a pad's only over a mod's own screen, never the keyboard focus's), and only when the matching Pre did not cancel it. It fires on the screen open after the screen's arms ran, so a release that closed the screen fires nothing.
+hook:screen_mouse_button_released_pre  (NeoForge: ScreenEvent.MouseButtonReleased.Pre)
+    A mouse button went up over the open screen
+hook:screen_mouse_dragged_post  (NeoForge: ScreenEvent.MouseDragged.Post)
+    A held-button pointer movement has gone through the open screen's drag handlers (`ScreenEvent.MouseDragged.Post`, vanilla's `Screen.mouseDragged`): `button`, `delta` (GUI pixels, `screen.mouse` the new position) and `modifiers` as in `screen_mouse_dragged_pre`. Not cancellable. Horizon's drag handlers report nothing back, so it fires whether or not one of them used the drag. Fires on the window only, while a screen of the game's or the title's is open (the screens the `_pre` input hooks cover), for real mouse or keyboard input (a pad's only over a mod's own screen, never the keyboard focus's), and only when the matching Pre did not cancel it. It fires on the screen open after the game handled the input, so an input that closed the screen fires nothing.
+hook:screen_mouse_dragged_pre  (NeoForge: ScreenEvent.MouseDragged.Pre)
+    Before a held-button movement reaches screen drag handlers. Synthetic
+hook:screen_mouse_scrolled_post  (NeoForge: ScreenEvent.MouseScrolled.Post)
+    The wheel turned over the open screen and the screen's scroll handlers have run (`ScreenEvent.MouseScrolled.Post`, vanilla's `Screen.mouseScrolled`): `scroll` and `modifiers` as in `screen_mouse_scrolled_pre`. Not cancellable. Horizon's scroll handlers report nothing back, so it fires whether or not one of them scrolled. Fires on the window only, while a screen of the game's or the title's is open (the screens the `_pre` input hooks cover), for real mouse or keyboard input (a pad's only over a mod's own screen, never the keyboard focus's), and only when the matching Pre did not cancel it. It fires on the screen open after the game handled the input, so an input that closed the screen fires nothing.
+hook:screen_mouse_scrolled_pre  (NeoForge: ScreenEvent.MouseScrolled.Pre)
+    The wheel turned over the open screen (`ScreenEvent.MouseScrolled.Pre`,
+hook:screen_opening  (NeoForge: ScreenEvent.Opening)
+    `Gui.setScreen` is about to replace the `current` screen with `new`
+hook:screen_preedit_post  (NeoForge: ScreenEvent.Preedit.Post)
+    After a screen's preedit handler (`ScreenEvent.Preedit.Post`) and only
+hook:screen_preedit_pre  (NeoForge: ScreenEvent.Preedit.Pre)
+    Before a screen's preedit handler (`ScreenEvent.Preedit.Pre`, vanilla's
+hook:screen_render_background  (NeoForge: ScreenEvent.Render.Background)
+    After the open screen draws its background panel and before its widgets, items and tooltips (`ScreenEvent.Render.Background`). Screens without a panel fire it before their contents. Covers the same screens and bounds as `screen_render_post`, including the active book or sign editor. Not cancellable; does not fire if Pre cancelled.
+hook:screen_render_foreground  (NeoForge: ScreenEvent.Render.Foreground)
+    After the open screen draws its contents, before tooltips, the dragged stack and the IME overlay (`ScreenEvent.Render.Foreground`). Covers the same screens and bounds as `screen_render_post`, including the active book or sign editor. Not cancellable; does not fire if Pre cancelled.
+hook:screen_render_inventory_mob_effects  (NeoForge: ScreenEvent.RenderInventoryMobEffects)
+    Ahead of the effect panels beside the survival and creative
+hook:screen_render_post  (NeoForge: ScreenEvent.Render.Post)
+    The open screen has drawn itself and its tooltips (`Screen.extractRenderStateWithTooltipAndSubtitles`,
+hook:screen_render_pre  (NeoForge: ScreenEvent.Render.Pre)
+    Before the open screen draws itself (`ScreenEvent.Render.Pre`, vanilla's `Screen.renderWithTooltips`). Draw below it, or cancel to skip its stock drawing, Background and Foreground. The world, HUD and toasts still draw; `screen_render_post` still fires. Covers the same screens as Post, including the active book or sign editor. `screen.rect` describes the stock editor frame, container panel or whole window, as appropriate.
+hook:screen_room  (NeoForge: none (a NeoForge mod reads AbstractContainerScreen.leftPos and cannot move it))
+    Room for a mod's own panel right of the open container screen's window, in GUI pixels:
+hook:screen_tooltip  (NeoForge: none (see screen))
+    The tooltip at `at` (as in `screen_click`) on block `block`'s
+hook:screen_transparent_background  (NeoForge: ScreenEvent.Render.Pre (transparent background))
+    `Screen.extractTransparentBackground`: draws the translucent dark background
+hook:screenshot  (NeoForge: ScreenshotEvent)
+    An F2 screenshot has been read back, before either PNG is written
+hook:container_mouse_input_pre  (NeoForge: none (the read-only screen hooks cover NeoForge's ScreenEvent))
+    Real mouse input on an open non-creative container screen, after the matching
+hook:setting_changed  (NeoForge: ModConfigEvent.Reloading (a ModConfigSpec value set on the config screen))
+    The player changed setting `key` of mod `mod_id` on its page in Options > Mods
+hook:block_animate_tick  (NeoForge: none (vanilla Block.animateTick; NeoForge adds no event, mods mixin into Block.animateTick))
+    The client picked the block `state` at `pos` for a random display
+hook:block_entity_scene_tick
+    Tick a screen scene's copy, never a level's block entity. Implement this on a Part
+hook:camera_pose  (NeoForge: ViewportEvent.ComputeCameraAngles)
+    The camera this frame is drawn from, `partial` ticks past the last tick, after vanilla
+hook:camera_roll  (NeoForge: ViewportEvent.ComputeCameraAngles)
+    The roll of the camera this frame is drawn from, in degrees about its view direction,
+hook:client_setup  (NeoForge: FMLClientSetupEvent)
+    NeoForge's `FMLClientSetupEvent`: the client has started. It fires once per game
+hook:client_stopped  (NeoForge: ClientStoppedEvent)
+    The client has finished shutting down, after `client_stopping`. Fires once
+hook:client_stopping  (NeoForge: ClientStoppingEvent)
+    The client is closing: it fires once per game process, on the render thread,
+hook:client_tick_post  (NeoForge: ClientTickEvent.Post, Fabric: ClientTickEvents.END_CLIENT_TICK)
+    Once every client tick, paused or not and on the title screen too, after the window's tick ran (NeoForge's
+hook:client_tick_pre  (NeoForge: ClientTickEvent.Pre, Fabric: ClientTickEvents.START_CLIENT_TICK)
+    Once every client tick, paused or not and on the title screen too, before the window's tick runs (NeoForge's
+hook:component_hover  (NeoForge: none (vanilla GuiGraphicsExtractor.componentHoverEffect; NeoForge adds no event))
+    `GuiGraphicsExtractor.componentHoverEffect`: the hover of the text component under the
+hook:container_click_sent
+    The client's `ContainerClick`, after local prediction and immediately before it is
+hook:container_opened  (NeoForge: none (not NeoForge's PlayerContainerEvent.Open: this hook can cancel the opening))
+    A player opens one of the game's own menus (`ServerPlayer.openMenu`; the
+hook:creative_slot  (NeoForge: none (vanilla ServerGamePacketListenerImpl.handleSetCreativeModeSlot; NeoForge adds no event or extension for it))
+    A creative-mode player sets a slot of their inventory from the
+hook:customize_boss_event_progress  (NeoForge: CustomizeGuiOverlayEvent.BossEventProgress)
+    One boss bar is about to be drawn (NeoForge's `CustomizeGuiOverlayEvent.BossEventProgress`,
+hook:customize_chat_overlay  (NeoForge: CustomizeGuiOverlayEvent.Chat)
+    The in-game chat is about to be drawn (NeoForge's `CustomizeGuiOverlayEvent.Chat`, in
+hook:game_rule_changed  (NeoForge: GameRuleChangedEvent)
+    A server game rule `rule` (`minecraft:keep_inventory`) was set to
+hook:gui_layer_pre  (NeoForge: RenderGuiLayerEvent.Pre)
+    Before one of vanilla's HUD layers is drawn (`RenderGuiLayerEvent.Pre`):
+hook:gui_render_post  (NeoForge: RenderGuiEvent.Post)
+    After the complete normal GUI batch, including screens, prompts, toasts,
+hook:health_hud  (NeoForge: RenderGuiLayerEvent.Pre)
+    The player-health HUD rows, once a frame the HUD draws them
+hook:highlight_tip  (NeoForge: IItemExtension.getHighlightTip)
+    NeoForge's `IItemExtension.getHighlightTip`: the name drawn above the
+hook:input_key  (NeoForge: InputEvent.Key)
+    A key event after handling, the window's or the control socket's `key` (one press, then
+hook:interaction_key_mapping_triggered  (NeoForge: InputEvent.InteractionKeyMappingTriggered)
+    An interaction mapping is about to act on the tick's crosshair target. `attempt`
+hook:item_decorations  (NeoForge: IItemDecorator.render)
+    Append an item's custom decorations after its default bar, cooldown and count.
+hook:item_model_update  (NeoForge: none (vanilla ItemModel.update of a type RegisterItemModelsEvent registers; NeoForge adds no event for it))
+    A node of a type a mod registered (`register_item_models`, vanilla's `ItemModel.update`)
+hook:item_tint_source  (NeoForge: RegisterColorHandlersEvent.ItemTintSources (registration only))
+    Client-side colour of an item tint source a mod registered (`register_item_tint_sources`,
+hook:key_mapping_pre  (NeoForge: InputEvent.InteractionKeyMappingTriggered, InputEvent.Key)
+    A physical key or mouse button bound to the gameplay mapping `mapping` (`key.jump`,
+hook:living_entity_use_item_stop  (NeoForge: LivingEntityUseItemEvent.Stop)
+    NeoForge's `LivingEntityUseItemEvent.Stop`: `entity` lets go of
+hook:loading_overlay_style
+    Edit `style` before the branded loading overlay paints. `phase` distinguishes startup,
+hook:map_decorations  (NeoForge: MapDecorationType)
+    Icons a mod puts on map `map` each time it is drawn: held, in an
+hook:menu_extra_data  (NeoForge: IPlayerExtension.openMenu)
+    Block `block` at `pos` opens its mod menu type `menu` for server
+hook:menu_quick_move  (NeoForge: none (a Java menu overrides AbstractContainerMenu.quickMoveStack; no event))
+    A player shift-clicked slot `slot` of the menu of the mod block
+hook:menu_slot_pickup  (NeoForge: none (vanilla Slot.mayPickup; NeoForge adds no event or extension for it))
+    Whether a slot of a registered vanilla or mod menu gives up the stack it holds
+hook:mouse_button_post  (NeoForge: InputEvent.MouseButton.Post)
+    An accepted raw button event finished dispatch, including a screen handler's early return.
+hook:mouse_button_pre  (NeoForge: InputEvent.MouseButton.Pre)
+    Raw mouse button input on any screen, before dispatch; cancel skips dispatch and Post.
+hook:player_login_refused  (NeoForge: none (NeoForge has no login event before the ban check), Paper: AsyncPlayerPreLoginEvent)
+    A dedicated server refused a login because a ban lists the player (`banned-players.json`)
+hook:player_tick_post  (NeoForge: PlayerTickEvent.Post)
+    After a player's tick on both logical sides (NeoForge 26.3
+hook:player_tick_pre  (NeoForge: PlayerTickEvent.Pre)
+    Before a player's tick on both logical sides (NeoForge 26.3
+hook:recipe_book_categories  (NeoForge: none (RegisterRecipeBookSearchCategoriesEvent registers search groups only, not a recipe type's categories))
+    Supply categories and vanilla-shaped displays for custom recipe types.
+hook:recipe_book_render
+    The open stock recipe book has drawn its panel, page and recipe alternatives. Draw here
+hook:register_entity_spectator_shaders  (NeoForge: RegisterEntitySpectatorShadersEvent)
+    Register the screen effect spectating an entity type puts on, once at client startup
+hook:register_preset_editors  (NeoForge: RegisterPresetEditorsEvent)
+    Register client screens for world-preset keys once at startup. The first
+hook:render_frame
+    Before preparing an in-world frame, after `render_frame_pre`. Return `Flow::Cancel`
+hook:render_gui_pre  (NeoForge: RenderGuiEvent.Pre)
+    Before the in-world HUD is drawn (NeoForge's `RenderGuiEvent.Pre`):
+hook:render_hand  (NeoForge: RenderHandEvent)
+    Before one first-person hand of this window's player is drawn
+hook:render_tooltip_pre  (NeoForge: RenderTooltipEvent.Pre)
+    `RenderTooltipEvent.Pre`: a tooltip, laid out and about to be placed and drawn. `place`
+hook:render_worn_equipment  (NeoForge: none (NeoForge has no such event))
+    What a living entity wears and holds, as it is drawn this frame: asked once a frame for
+hook:server_list_row_decorations
+    Draw over one visible saved server row, after the list draws its entries and before its
+hook:tab_list_latency_draw
+    Draw at a visible player's latency icon paint slot. `player_uuid` and
+hook:window_resize  (NeoForge: WindowResizeEvent)
+    After a window resize or applying a changed GUI scale, fullscreen, or Unicode font setting.
+hook:world_drawn  (NeoForge: RenderLevelStageEvent.AfterLevel)
+    The world is drawn (see [`WorldDrawn`]). Not called on the title screen's panorama.
+hook:world_views  (NeoForge: none (Horizon-only; NeoForge has no counterpart))
+    Asked once as each frame is built (not on the title screen's panorama): push the world
