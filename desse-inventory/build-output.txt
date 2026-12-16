@@ -1,0 +1,17 @@
+SDK 7ec3f5b (build 7ec3f5b46c2cd06bff377e8080bffef3e7edff19) in ./.horizon/sdk
+warning: variable does not need to be mutable
+  --> /horizon/workspace/src/no_follow.rs:16:9
+   |
+16 |     let mut options = options.clone();
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `horizon-core` (lib) generated 1 warning (run `cargo fix --lib -p horizon-core` to apply 1 suggestion)
+   Compiling horizon-mod-vocab v0.1.0 (/workspaces/teeeeeeeest/desse-inventory/.horizon/sdk/api/crates/horizon-mod-vocab)
+   Compiling horizon-mod-api v0.1.0 (/workspaces/teeeeeeeest/desse-inventory/.horizon/sdk/api/crates/horizon-mod-api)
+   Compiling mod-desse_inventory v0.1.0 (/workspaces/teeeeeeeest/desse-inventory/target/horizon-mod/group/desse_inventory)
+    Finished `horizon-wasm` profile [optimized] target(s) in 3m 17s
+Built ./target/horizon-mod/desse_inventory.hmod
